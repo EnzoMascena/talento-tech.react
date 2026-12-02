@@ -108,3 +108,8 @@
   gap: 1rem;
   padding-block: 4rem;
 }
+
+/* Bootstrap le da otro tamaño a los h1 sin clase: dejamos el de siempre */
+.noEncontrado h1 {
+  font-size: 2rem;
+}

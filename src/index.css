@@ -22,6 +22,22 @@
   --radio: 18px;
   --ancho-maximo: 1180px;
   --margen-lateral: clamp(16px, 4vw, 40px);
+
+  /* Bootstrap: le pasamos nuestra paleta a sus componentes (formularios, modal, paginación) */
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-body-color: var(--tinta);
+  --bs-body-bg: var(--blanco);
+  --bs-secondary-color: var(--tinta-suave);
+  --bs-border-color: var(--linea);
+  --bs-border-radius: var(--radio-chico);
+  --bs-border-radius-lg: var(--radio);
+  --bs-form-valid-color: var(--ok);
+  --bs-form-valid-border-color: var(--ok);
+  --bs-form-invalid-color: var(--alerta);
+  --bs-form-invalid-border-color: var(--alerta);
+
+  /* Bootstrap activa el scroll suave y ScrollAlInicio "deslizaría" al cambiar de página */
+  scroll-behavior: auto;
 }
 
 *,
@@ -29,6 +45,25 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+/* Bootstrap les pone márgenes a párrafos, listas y títulos con selectores de etiqueta,
+   que le ganan al * de arriba. Los volvemos a 0 para que el diseño no cambie. */
+p,
+ul,
+ol,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+ul,
+ol {
   padding: 0;
 }
 
@@ -71,6 +106,7 @@ ul {
   list-style: none;
 }
 
+/* Bootstrap pinta los links de azul: los dejamos del color del texto */
 a {
   color: inherit;
 }
@@ -78,6 +114,22 @@ a {
 :focus-visible {
   outline: 3px solid var(--tinta);
   outline-offset: 3px;
+}
+
+/* Avisos (react-toastify) con la paleta y la tipografía de Pila */
+:root {
+  --toastify-font-family: var(--fuente-texto);
+  --toastify-text-color-light: var(--tinta);
+  --toastify-toast-bd-radius: var(--radio-chico);
+  --toastify-color-success: var(--ok);
+  --toastify-color-error: var(--alerta);
+  --toastify-color-info: var(--tinta);
+  --toastify-color-warning: var(--carga-intensa);
+}
+
+.Toastify__toast {
+  border: 2px solid var(--tinta);
+  font-weight: 500;
 }
 
 /* Si la persona pidió menos movimiento en su sistema, cortamos las animaciones */
