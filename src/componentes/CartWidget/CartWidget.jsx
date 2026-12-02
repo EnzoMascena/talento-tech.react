@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import styles from "./CartWidget.module.css";
 
-export const CartWidget = () => {
+// onClick (opcional): el Header lo usa para cerrar el menú de celular al ir al carrito
+export const CartWidget = ({ onClick }) => {
   // Leemos la cantidad directamente del contexto: se actualiza sola al agregar o quitar productos
   const { getCartQuantity } = useCart();
   const totalItems = getCartQuantity();
@@ -10,6 +11,7 @@ export const CartWidget = () => {
   return (
     <Link
       to="/carrito"
+      onClick={onClick}
       className={styles.widget}
       aria-label={`Carrito: ${totalItems} ${totalItems === 1 ? "producto" : "productos"}`}
     >

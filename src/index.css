@@ -132,6 +132,43 @@ a {
   font-weight: 500;
 }
 
+/* Formularios de React-Bootstrap con el estilo de Pila */
+.form-label {
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 48px;
+  border: 2px solid var(--linea);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 0.25rem rgba(255, 210, 63, 0.6);
+}
+
+.form-check-input:checked {
+  border-color: var(--tinta);
+  background-color: var(--tinta);
+}
+
+.invalid-feedback {
+  font-weight: 600;
+}
+
+/* Alertas de error: fondo blanco con una franja roja, como los avisos del detalle */
+.alert-danger {
+  --bs-alert-bg: var(--blanco);
+  --bs-alert-color: var(--tinta);
+  --bs-alert-border-color: var(--linea);
+  border-left: 5px solid var(--alerta);
+  font-weight: 600;
+}
+
 /* Si la persona pidió menos movimiento en su sistema, cortamos las animaciones */
 @media (prefers-reduced-motion: reduce) {
   *,

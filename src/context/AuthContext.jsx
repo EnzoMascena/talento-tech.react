@@ -1,0 +1,69 @@
+/* eslint-disable react-refresh/only-export-components */
+// Igual que CartContext: el contexto, el custom hook y el Provider en un solo archivo.
+import { createContext, useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+} from "firebase/auth";
+import { toast } from "react-toastify";
+import { auth } from "../firebase/config";
+
+export const AuthContext = createContext();
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error("useAuth debe ser usado dentro de un AuthProvider");
+  }
+  return context;
+};
+
+// El mail del administrador sale de las variables de entorno (en minúsculas para comparar)
+const EMAIL_ADMIN = import.meta.env.VITE_ADMIN_EMAIL?.trim().toLowerCase();
+
+export const AuthProvider = ({ children }) => {
+  const [usuario, setUsuario] = useState(null);
+  // true hasta que Firebase nos dice si había una sesión guardada (al cargar o recargar la página)
+  const [cargandoAuth, setCargandoAuth] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // onAuthStateChanged avisa cada vez que alguien inicia o cierra sesión.
+    // Devuelve una función para dejar de escuchar, que React ejecuta al desmontar.
+    const dejarDeEscuchar = onAuthStateChanged(auth, (usuarioActual) => {
+      setUsuario(usuarioActual);
+      setCargandoAuth(false);
+    });
+    return dejarDeEscuchar;
+  }, []);
+
+  const esAdmin = Boolean(EMAIL_ADMIN) && usuario?.email?.toLowerCase() === EMAIL_ADMIN;
+
+  // Las dos devuelven una promesa: el formulario la espera para mostrar el error si falla
+  const registrar = (email, password) => createUserWithEmailAndPassword(auth, email, password);
+
+  const iniciarSesion = (email, password) => signInWithEmailAndPassword(auth, email, password);
+
+  const cerrarSesion = async () => {
+    // Primero volvemos al inicio: si cerráramos sesión estando en /perfil o /gestion,
+    // RutaProtegida llegaría a mandarnos a /login antes de que naveguemos
+    navigate("/");
+    try {
+      await signOut(auth);
+      toast.info("Cerraste sesión. ¡Hasta pronto!");
+    } catch {
+      toast.error("No pudimos cerrar la sesión. Volvé a intentar.");
+    }
+  };
+
+  return (
+    <AuthContext.Provider
+      value={{ usuario, cargandoAuth, esAdmin, registrar, iniciarSesion, cerrarSesion }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+};

@@ -1,7 +1,10 @@
+/* .header va sobre el Navbar de Bootstrap: le sacamos el flex y el padding que trae */
 .header {
   position: sticky;
   top: 0;
   z-index: 10;
+  display: block;
+  padding: 0;
   background-color: var(--tinta);
   color: var(--blanco);
 }
@@ -11,7 +14,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: 0 1.5rem;
   min-height: 72px;
   padding-block: 0.75rem;
 }
@@ -29,6 +32,10 @@
   text-decoration: none;
 }
 
+.logo:hover {
+  color: var(--blanco);
+}
+
 .logo:focus-visible {
   outline-color: var(--carga);
 }
@@ -38,10 +45,54 @@
   height: 22px;
 }
 
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Botón hamburguesa (Navbar.Toggle): redondo, como el CartWidget */
+.hamburguesa {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  color: var(--blanco);
+  font-size: 1.2rem;
+}
+
+.hamburguesa:hover {
+  border-color: var(--carga);
+}
+
+.hamburguesa:focus {
+  box-shadow: none;
+}
+
+.hamburguesa:focus-visible {
+  outline: 3px solid var(--carga);
+  outline-offset: 3px;
+}
+
+/* En escritorio: logo | links | carrito */
+@media (min-width: 992px) {
+  .menu {
+    order: 1;
+    justify-content: flex-end;
+  }
+
+  .acciones {
+    order: 2;
+  }
+}
+
 /* En celulares achicamos el logo para que todo entre en una fila */
 @media (max-width: 480px) {
   .contenido {
-    gap: 0.5rem 1rem;
+    gap: 0 1rem;
     min-height: 64px;
   }
 

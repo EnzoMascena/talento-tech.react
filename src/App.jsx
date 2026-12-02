@@ -6,6 +6,10 @@ import { ItemListContainer } from "./componentes/ItemListContainer/ItemListConta
 import { ProductoDetalle } from "./componentes/ProductoDetalle/ProductoDetalle";
 import { Cart } from "./componentes/Cart/Cart";
 import { NoEncontrada } from "./componentes/NoEncontrada/NoEncontrada";
+import { Login } from "./componentes/Login/Login";
+import { Registro } from "./componentes/Registro/Registro";
+import { Perfil } from "./componentes/Perfil/Perfil";
+import { RutaProtegida } from "./componentes/RutaProtegida/RutaProtegida";
 
 function App() {
   return (
@@ -19,6 +23,17 @@ function App() {
         />
         <Route path="/producto/:id" element={<ProductoDetalle />} />
         <Route path="/carrito" element={<Cart />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/registro" element={<Registro />} />
+        {/* Rutas protegidas: RutaProtegida decide si se puede entrar */}
+        <Route
+          path="/perfil"
+          element={
+            <RutaProtegida>
+              <Perfil />
+            </RutaProtegida>
+          }
+        />
         {/* Cualquier otra URL muestra la página de "no encontrada" */}
         <Route path="*" element={<NoEncontrada />} />
       </Route>

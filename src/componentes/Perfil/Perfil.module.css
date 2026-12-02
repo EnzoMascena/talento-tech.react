@@ -1,0 +1,58 @@
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Inicial del email adentro de un círculo amarillo */
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background-color: var(--carga);
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.email {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Bootstrap les pone márgenes a dl y dd: los sacamos */
+.datos {
+  margin: 0;
+  border-top: 1px solid var(--linea);
+}
+
+.dato {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.dato dt {
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.dato dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}

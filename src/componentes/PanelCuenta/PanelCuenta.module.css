@@ -1,0 +1,38 @@
+.pagina {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.panel {
+  max-width: 30rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+}
+
+.titulo {
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.bajada {
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--tinta-suave);
+}
+
+.pie {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.pie a {
+  color: var(--tinta);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
