@@ -1,0 +1,18 @@
+/* Cambiamos las variables del Alert de Bootstrap para que siga la paleta de Pila */
+.alerta {
+  --bs-alert-bg: var(--blanco);
+  --bs-alert-color: var(--tinta);
+  --bs-alert-border-color: var(--linea);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 1.5rem 0;
+  border-left: 5px solid var(--alerta);
+}
+
+.mensaje {
+  max-width: 52ch;
+  font-weight: 600;
+}

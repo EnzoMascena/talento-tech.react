@@ -16,10 +16,14 @@ export const useCart = () => {
   return context;
 };
 
+// Clave del carrito en localStorage. Es "v2" porque con Firestore los ids pasaron a ser texto:
+// así no se mezclan productos viejos guardados con ids numéricos.
+const CLAVE_CARRITO = "carrito-v2";
+
 // Lee el carrito guardado en el navegador (si había uno) para no perderlo al recargar la página
 const leerCarritoGuardado = () => {
   try {
-    const guardado = localStorage.getItem("carrito");
+    const guardado = localStorage.getItem(CLAVE_CARRITO);
     return guardado ? JSON.parse(guardado) : [];
   } catch {
     return [];
@@ -34,7 +38,7 @@ export const CartProvider = ({ children }) => {
   // Cada vez que cambia el carrito, lo guardamos en localStorage
   useEffect(() => {
     try {
-      localStorage.setItem("carrito", JSON.stringify(cart));
+      localStorage.setItem(CLAVE_CARRITO, JSON.stringify(cart));
     } catch {
       // Si el navegador no permite guardar, el carrito igual funciona mientras la página esté abierta
     }

@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
+import { obtenerProductos } from "../../services/productos";
 import { ItemList } from "../ItemList/ItemList";
+import { Cargando } from "../Cargando/Cargando";
+import { ErrorCarga } from "../ErrorCarga/ErrorCarga";
 import styles from "./ItemListContainer.module.css";
 
-// El "cerebro": consigue los productos y decide cuáles mostrar.
+// El "cerebro": consigue los productos de Firestore y decide cuáles mostrar.
 // - mensaje: el título de la sección
 // - soloDestacados: si es true, muestra solo los productos con "destacado": true (lo usa Inicio)
 // - children: contenido extra que se muestra al lado del título (por ejemplo, un link)
@@ -10,35 +13,28 @@ export const ItemListContainer = ({ mensaje, soloDestacados = false, children })
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [intento, setIntento] = useState(0); // cambia con "Reintentar" y vuelve a ejecutar el efecto
   const [categoria, setCategoria] = useState("Todas");
 
-  // Pedimos los productos una sola vez, cuando el componente se monta
+  // Pedimos los productos al montar el componente y en cada reintento
   useEffect(() => {
-    fetch("/data/productos.json")
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("No se pudo cargar la información de los productos.");
-        }
-        return respuesta.json();
-      })
+    obtenerProductos()
       .then((datos) => {
         setProductos(datos);
       })
-      .catch((error) => {
-        setError(error.message);
+      .catch(() => {
+        setError("No pudimos cargar los productos. Revisá tu conexión y volvé a intentar.");
       })
       .finally(() => {
         setCargando(false);
       });
-  }, []);
+  }, [intento]);
 
-  if (cargando) {
-    return <p className="contenedor estado">Cargando productos...</p>;
-  }
-
-  if (error) {
-    return <p className="contenedor estado estado-error">Error: {error}</p>;
-  }
+  const reintentar = () => {
+    setError(null);
+    setCargando(true);
+    setIntento((anterior) => anterior + 1);
+  };
 
   // Lista de categorías sin repetir, para armar los filtros
   const categorias = ["Todas", ...new Set(productos.map((producto) => producto.categoria))];
@@ -60,23 +56,31 @@ export const ItemListContainer = ({ mensaje, soloDestacados = false, children })
         {children}
       </div>
 
-      {!soloDestacados && (
-        <div className={styles.filtros} role="group" aria-label="Filtrar por categoría">
-          {categorias.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={cat === categoria ? `${styles.filtro} ${styles.activo}` : styles.filtro}
-              aria-pressed={cat === categoria}
-              onClick={() => setCategoria(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-      )}
+      {cargando && <Cargando mensaje="Cargando productos..." />}
 
-      <ItemList productos={productosAMostrar} />
+      {error && <ErrorCarga mensaje={error} onReintentar={reintentar} />}
+
+      {!cargando && !error && (
+        <>
+          {!soloDestacados && (
+            <div className={styles.filtros} role="group" aria-label="Filtrar por categoría">
+              {categorias.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={cat === categoria ? `${styles.filtro} ${styles.activo}` : styles.filtro}
+                  aria-pressed={cat === categoria}
+                  onClick={() => setCategoria(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <ItemList productos={productosAMostrar} />
+        </>
+      )}
     </section>
   );
 };

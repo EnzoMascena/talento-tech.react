@@ -1,0 +1,13 @@
+.cargando {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 3rem;
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.spinner {
+  flex-shrink: 0;
+  color: var(--tinta);
+}

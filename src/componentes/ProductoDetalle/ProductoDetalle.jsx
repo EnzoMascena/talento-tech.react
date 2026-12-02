@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
+import { obtenerProductoPorId } from "../../services/productos";
 import { Contador } from "../Contador/Contador";
+import { Cargando } from "../Cargando/Cargando";
+import { ErrorCarga } from "../ErrorCarga/ErrorCarga";
 import { formatearPrecio } from "../../utils/formatearPrecio";
 import styles from "./ProductoDetalle.module.css";
 
@@ -12,38 +15,46 @@ export const ProductoDetalle = () => {
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [intento, setIntento] = useState(0); // cambia con "Reintentar" y vuelve a ejecutar el efecto
   const [cantidad, setCantidad] = useState(1);
   const [agregadas, setAgregadas] = useState(0); // unidades del último "Agregar", para el mensaje
 
   const { addToCart, isInCart, getCantidadActual } = useCart();
 
+  // Pedimos a Firestore el documento con ese id (en Firestore los ids son texto, como en la URL)
   useEffect(() => {
-    fetch("/data/productos.json")
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error("No se pudo cargar la información del producto.");
-        }
-        return respuesta.json();
+    obtenerProductoPorId(id)
+      .then((productoEncontrado) => {
+        setProducto(productoEncontrado);
       })
-      .then((datos) => {
-        // Buscamos el producto cuyo id coincide con el de la URL (la URL siempre trae texto)
-        const productoEncontrado = datos.find((p) => p.id === Number(id));
-        setProducto(productoEncontrado ?? null);
-      })
-      .catch((error) => {
-        setError(error.message);
+      .catch(() => {
+        setError("No pudimos cargar el producto. Revisá tu conexión y volvé a intentar.");
       })
       .finally(() => {
         setCargando(false);
       });
-  }, [id]);
+  }, [id, intento]);
+
+  const reintentar = () => {
+    setError(null);
+    setCargando(true);
+    setIntento((anterior) => anterior + 1);
+  };
 
   if (cargando) {
-    return <p className="contenedor estado">Cargando detalle del producto...</p>;
+    return (
+      <div className="contenedor">
+        <Cargando mensaje="Cargando detalle del producto..." />
+      </div>
+    );
   }
 
   if (error) {
-    return <p className="contenedor estado estado-error">Error: {error}</p>;
+    return (
+      <div className="contenedor">
+        <ErrorCarga mensaje={error} onReintentar={reintentar} />
+      </div>
+    );
   }
 
   if (!producto) {

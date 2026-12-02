@@ -68,13 +68,8 @@
   color: var(--alerta);
 }
 
-/* Mensajes de carga o error mientras llegan los datos */
+/* Mensaje cuando no hay datos para mostrar */
 .estado {
   padding-block: 3rem;
   color: var(--tinta-suave);
-}
-
-.estado-error {
-  color: var(--alerta);
-  font-weight: 600;
 }
