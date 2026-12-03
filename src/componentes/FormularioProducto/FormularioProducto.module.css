@@ -1,0 +1,63 @@
+.formulario {
+  padding: clamp(1.25rem, 4vw, 1.75rem);
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background-color: var(--blanco);
+}
+
+/* En modo edición el borde se pone amarillo para que se note */
+.editando {
+  border-color: var(--carga-intensa);
+  box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.35);
+}
+
+.titulo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.bajada {
+  margin-top: 0.25rem;
+  margin-bottom: 1.25rem;
+  color: var(--tinta-suave);
+}
+
+.campos {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.subiendo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.vistaPrevia {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.vistaPrevia img {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chico);
+  object-fit: cover;
+  background-color: var(--papel);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}

@@ -9,6 +9,7 @@ import { NoEncontrada } from "./componentes/NoEncontrada/NoEncontrada";
 import { Login } from "./componentes/Login/Login";
 import { Registro } from "./componentes/Registro/Registro";
 import { Perfil } from "./componentes/Perfil/Perfil";
+import { Gestion } from "./componentes/Gestion/Gestion";
 import { RutaProtegida } from "./componentes/RutaProtegida/RutaProtegida";
 
 function App() {
@@ -31,6 +32,14 @@ function App() {
           element={
             <RutaProtegida>
               <Perfil />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="/gestion"
+          element={
+            <RutaProtegida soloAdmin>
+              <Gestion />
             </RutaProtegida>
           }
         />

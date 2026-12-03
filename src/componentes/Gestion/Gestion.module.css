@@ -1,0 +1,116 @@
+.seccion {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.titulo {
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.resumen {
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+/* Formulario a la izquierda y lista a la derecha (en celulares, uno abajo del otro) */
+.grilla {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 992px) {
+  .grilla {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  }
+}
+
+/* Al tocar "Editar" la página baja hasta acá: dejamos lugar para el header fijo */
+.columnaFormulario {
+  scroll-margin-top: 96px;
+}
+
+.subtitulo {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+}
+
+.lista {
+  border-top: 2px solid var(--tinta);
+}
+
+.miniatura {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--radio-chico);
+  object-fit: cover;
+  background-color: var(--linea);
+}
+
+.info {
+  min-width: 0;
+}
+
+.nombre {
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.nombre:hover {
+  text-decoration: underline;
+}
+
+.detalle {
+  color: var(--tinta-suave);
+  font-size: 0.9375rem;
+}
+
+.etiqueta {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--carga);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Colección vacía: aviso con el botón para cargar el catálogo de ejemplo */
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--tinta-suave);
+  border-radius: var(--radio);
+}
+
+/* Modal de confirmación (va sobre .modal-content de Bootstrap) */
+.dialogo {
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+}
+
+.dialogoTitulo {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+}
