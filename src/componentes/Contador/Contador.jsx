@@ -1,3 +1,4 @@
+import { FaMinus, FaPlus } from "react-icons/fa";
 import styles from "./Contador.module.css";
 
 // Componente presentacional: muestra la cantidad y avisa cuando se toca + o -.
@@ -12,7 +13,7 @@ export const Contador = ({ cantidad, onIncrementar, onDecrementar, puedeSumar, p
         disabled={!puedeRestar}
         aria-label="Restar una unidad"
       >
-        −
+        <FaMinus aria-hidden="true" />
       </button>
       <span className={styles.cantidad} aria-live="polite">
         {cantidad}
@@ -24,7 +25,7 @@ export const Contador = ({ cantidad, onIncrementar, onDecrementar, puedeSumar, p
         disabled={!puedeSumar}
         aria-label="Sumar una unidad"
       >
-        +
+        <FaPlus aria-hidden="true" />
       </button>
     </div>
   );

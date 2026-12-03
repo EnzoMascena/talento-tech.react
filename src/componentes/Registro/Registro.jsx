@@ -7,6 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { validarAcceso } from "../../utils/validarAcceso";
 import { traducirError } from "../../utils/traducirError";
 import { PanelCuenta } from "../PanelCuenta/PanelCuenta";
+import { Seo } from "../Seo/Seo";
 
 export const Registro = () => {
   const { usuario, registrar } = useAuth();
@@ -64,6 +65,8 @@ export const Registro = () => {
         </>
       }
     >
+      <Seo titulo="Crear cuenta" descripcion="Creá tu cuenta en Pila para comprar más rápido." />
+
       <Form noValidate onSubmit={handleSubmit}>
         <Form.Group className="mb-3" controlId="registro-email">
           <Form.Label>Email</Form.Label>

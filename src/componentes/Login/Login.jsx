@@ -7,6 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { validarAcceso } from "../../utils/validarAcceso";
 import { traducirError } from "../../utils/traducirError";
 import { PanelCuenta } from "../PanelCuenta/PanelCuenta";
+import { Seo } from "../Seo/Seo";
 
 export const Login = () => {
   const { usuario, iniciarSesion } = useAuth();
@@ -67,6 +68,8 @@ export const Login = () => {
         </>
       }
     >
+      <Seo titulo="Ingresar" descripcion="Ingresá a tu cuenta de Pila con tu email y contraseña." />
+
       {/* noValidate: desactivamos los globitos del navegador y mostramos nuestros mensajes */}
       <Form noValidate onSubmit={handleSubmit}>
         <Form.Group className="mb-3" controlId="login-email">

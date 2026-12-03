@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FaSignOutAlt, FaTools } from "react-icons/fa";
 import { useAuth } from "../../context/AuthContext";
 import { PanelCuenta } from "../PanelCuenta/PanelCuenta";
+import { Seo } from "../Seo/Seo";
 import styles from "./Perfil.module.css";
 
 // Firebase guarda las fechas como texto: las mostramos en formato argentino
@@ -14,6 +15,8 @@ export const Perfil = () => {
 
   return (
     <PanelCuenta titulo="Mi perfil" bajada="Estos son los datos de tu cuenta en Pila.">
+      <Seo titulo="Mi perfil" descripcion="Los datos de tu cuenta en Pila." />
+
       <div className={styles.encabezado}>
         <span className={styles.avatar} aria-hidden="true">
           {usuario.email.charAt(0).toUpperCase()}

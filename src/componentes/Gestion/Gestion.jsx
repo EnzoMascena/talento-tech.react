@@ -15,6 +15,7 @@ import { traducirError } from "../../utils/traducirError";
 import { FormularioProducto } from "../FormularioProducto/FormularioProducto";
 import { Cargando } from "../Cargando/Cargando";
 import { ErrorCarga } from "../ErrorCarga/ErrorCarga";
+import { Seo } from "../Seo/Seo";
 import { BotonEditar, BotonEliminar, FilaProducto } from "./Gestion.styled";
 import styles from "./Gestion.module.css";
 
@@ -222,6 +223,8 @@ export const Gestion = () => {
 
   return (
     <section className={`contenedor ${styles.seccion}`}>
+      <Seo titulo="Gestión de productos" descripcion="Panel para administrar el catálogo de Pila." />
+
       <div className={styles.encabezado}>
         <h1 className={styles.titulo}>Gestión de productos</h1>
         {!cargando && !error && (

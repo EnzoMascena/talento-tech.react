@@ -3,6 +3,7 @@ import { obtenerProductos } from "../../services/productos";
 import { ItemList } from "../ItemList/ItemList";
 import { Cargando } from "../Cargando/Cargando";
 import { ErrorCarga } from "../ErrorCarga/ErrorCarga";
+import { Seo } from "../Seo/Seo";
 import styles from "./ItemListContainer.module.css";
 
 // El "cerebro": consigue los productos de Firestore y decide cuáles mostrar.
@@ -51,6 +52,14 @@ export const ItemListContainer = ({ mensaje, soloDestacados = false, children })
 
   return (
     <section className={`contenedor ${styles.seccion}`}>
+      {/* En Inicio el título de la pestaña lo pone Inicio; acá, la página /productos */}
+      {!soloDestacados && (
+        <Seo
+          titulo="Productos"
+          descripcion="Catálogo completo de Pila: audio, periféricos, computación y gadgets, con envíos a todo el país."
+        />
+      )}
+
       <div className={styles.encabezado}>
         <Titulo className={styles.titulo}>{mensaje}</Titulo>
         {children}

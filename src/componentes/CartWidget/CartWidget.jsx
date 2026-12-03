@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FaShoppingCart } from "react-icons/fa";
 import { useCart } from "../../context/CartContext";
 import styles from "./CartWidget.module.css";
 
@@ -15,20 +16,7 @@ export const CartWidget = ({ onClick }) => {
       className={styles.widget}
       aria-label={`Carrito: ${totalItems} ${totalItems === 1 ? "producto" : "productos"}`}
     >
-      <svg
-        className={styles.icono}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M3 4h2.2l2.1 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6.1" />
-        <circle cx="10" cy="20" r="1.4" />
-        <circle cx="17" cy="20" r="1.4" />
-      </svg>
+      <FaShoppingCart className={styles.icono} aria-hidden="true" />
       <span className={styles.texto}>Carrito</span>
       {/* La key cambia con el número, así React vuelve a montar el span y se repite la animación */}
       <span

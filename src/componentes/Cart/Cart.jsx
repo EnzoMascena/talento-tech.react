@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { FaArrowLeft, FaBroom, FaCheck, FaTrash } from "react-icons/fa";
+import { toast } from "react-toastify";
 import { useCart } from "../../context/CartContext";
 import { formatearPrecio } from "../../utils/formatearPrecio";
+import { Seo } from "../Seo/Seo";
 import styles from "./Cart.module.css";
 
 export const Cart = () => {
@@ -9,18 +12,32 @@ export const Cart = () => {
   const { cart, removeItem, clearCart, getCartQuantity, getCartTotal } = useCart();
   const [compraFinalizada, setCompraFinalizada] = useState(false);
 
+  // Cada acción del carrito avisa con un toast
+  const eliminarProducto = (item) => {
+    removeItem(item.id);
+    toast.info(`Sacaste "${item.nombre}" del carrito.`);
+  };
+
+  const vaciarCarrito = () => {
+    clearCart();
+    toast.info("Vaciaste el carrito.");
+  };
+
   const finalizarCompra = () => {
     clearCart();
     setCompraFinalizada(true);
+    toast.success("¡Compra realizada! Gracias por elegir Pila.");
   };
 
   // Renderizado condicional: 1) compra terminada, 2) carrito vacío, 3) carrito con productos
   if (compraFinalizada) {
     return (
       <section className={`contenedor ${styles.mensaje}`}>
+        <Seo titulo="Compra realizada" />
         <h1>¡Gracias por tu compra!</h1>
         <p>Recibimos tu pedido. Te vamos a escribir para coordinar el envío.</p>
         <Link to="/" className="boton">
+          <FaArrowLeft aria-hidden="true" />
           Volver al inicio
         </Link>
       </section>
@@ -30,6 +47,7 @@ export const Cart = () => {
   if (cart.length === 0) {
     return (
       <section className={`contenedor ${styles.mensaje}`}>
+        <Seo titulo="Carrito" descripcion="Tu carrito de compras en Pila." />
         <h1>Tu carrito está vacío</h1>
         <p>Agregá productos desde el catálogo para empezar tu compra.</p>
         <Link to="/productos" className="boton">
@@ -43,6 +61,7 @@ export const Cart = () => {
 
   return (
     <section className={`contenedor ${styles.carrito}`}>
+      <Seo titulo="Carrito" descripcion="Tu carrito de compras en Pila." />
       <h1 className={styles.titulo}>Tu carrito</h1>
 
       <div className={styles.grilla}>
@@ -64,9 +83,10 @@ export const Cart = () => {
                 <button
                   type="button"
                   className="boton-texto"
-                  onClick={() => removeItem(item.id)}
+                  onClick={() => eliminarProducto(item)}
                   aria-label={`Eliminar ${item.nombre} del carrito`}
                 >
+                  <FaTrash aria-hidden="true" />
                   Eliminar
                 </button>
               </div>
@@ -90,9 +110,11 @@ export const Cart = () => {
           </p>
 
           <button type="button" className={`boton ${styles.finalizar}`} onClick={finalizarCompra}>
+            <FaCheck aria-hidden="true" />
             Finalizar compra
           </button>
-          <button type="button" className="boton-texto" onClick={clearCart}>
+          <button type="button" className="boton-texto" onClick={vaciarCarrito}>
+            <FaBroom aria-hidden="true" />
             Vaciar carrito
           </button>
         </aside>

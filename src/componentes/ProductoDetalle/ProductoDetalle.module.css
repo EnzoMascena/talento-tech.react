@@ -3,7 +3,9 @@
 }
 
 .volver {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   margin-bottom: 1.5rem;
   font-weight: 600;
   text-underline-offset: 3px;
@@ -82,20 +84,14 @@
   color: var(--alerta);
 }
 
-.confirmacion,
 .enCarrito {
   padding: 0.75rem 1rem;
   border-radius: var(--radio-chico);
   background-color: var(--blanco);
-  border-left: 5px solid var(--ok);
+  border-left: 5px solid var(--carga);
   font-weight: 500;
 }
 
-.enCarrito {
-  border-left-color: var(--carga);
-}
-
-.confirmacion a,
 .enCarrito a {
   font-weight: 700;
   text-underline-offset: 3px;

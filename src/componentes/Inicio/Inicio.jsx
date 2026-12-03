@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { ItemListContainer } from "../ItemListContainer/ItemListContainer";
+import { Seo } from "../Seo/Seo";
 import styles from "./Inicio.module.css";
 
 export const Inicio = () => {
   return (
     <>
+      <Seo titulo="Inicio" />
+
       {/* El hero tiene forma de pila: el texto va en la "etiqueta" y las 5 celdas se cargan una por una */}
       <section className={`contenedor ${styles.hero}`}>
         <div className={styles.bateria}>

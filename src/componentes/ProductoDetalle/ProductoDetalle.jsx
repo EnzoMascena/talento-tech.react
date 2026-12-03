@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { FaArrowLeft, FaCartPlus } from "react-icons/fa";
+import { toast } from "react-toastify";
 import { useCart } from "../../context/CartContext";
 import { obtenerProductoPorId } from "../../services/productos";
 import { Contador } from "../Contador/Contador";
 import { Cargando } from "../Cargando/Cargando";
 import { ErrorCarga } from "../ErrorCarga/ErrorCarga";
+import { Seo } from "../Seo/Seo";
 import { formatearPrecio } from "../../utils/formatearPrecio";
 import styles from "./ProductoDetalle.module.css";
 
@@ -17,7 +20,6 @@ export const ProductoDetalle = () => {
   const [error, setError] = useState(null);
   const [intento, setIntento] = useState(0); // cambia con "Reintentar" y vuelve a ejecutar el efecto
   const [cantidad, setCantidad] = useState(1);
-  const [agregadas, setAgregadas] = useState(0); // unidades del último "Agregar", para el mensaje
 
   const { addToCart, isInCart, getCantidadActual } = useCart();
 
@@ -44,6 +46,7 @@ export const ProductoDetalle = () => {
   if (cargando) {
     return (
       <div className="contenedor">
+        <Seo titulo="Cargando producto" />
         <Cargando mensaje="Cargando detalle del producto..." />
       </div>
     );
@@ -52,6 +55,7 @@ export const ProductoDetalle = () => {
   if (error) {
     return (
       <div className="contenedor">
+        <Seo titulo="Producto" />
         <ErrorCarga mensaje={error} onReintentar={reintentar} />
       </div>
     );
@@ -60,6 +64,7 @@ export const ProductoDetalle = () => {
   if (!producto) {
     return (
       <section className={`contenedor ${styles.noEncontrado}`}>
+        <Seo titulo="Producto no encontrado" />
         <h1>No encontramos ese producto</h1>
         <p>Puede que ya no esté en el catálogo o que el link tenga un error.</p>
         <Link to="/productos" className="boton">
@@ -87,13 +92,22 @@ export const ProductoDetalle = () => {
 
   const handleAddToCart = () => {
     addToCart(producto, cantidad);
-    setAgregadas(cantidad);
+    toast.success(
+      `Agregaste ${cantidad} ${cantidad === 1 ? "unidad" : "unidades"} de "${producto.nombre}" al carrito.`,
+    );
     setCantidad(1);
   };
 
   return (
     <section className={`contenedor ${styles.detalle}`}>
+      {/* En el detalle, el título y la descripción de la pestaña son los del producto */}
+      <Seo
+        titulo={producto.nombre}
+        descripcion={producto.descripcion || `${producto.nombre} en Pila, tienda de tecnología.`}
+      />
+
       <Link to="/productos" className={styles.volver}>
+        <FaArrowLeft aria-hidden="true" />
         Volver a productos
       </Link>
 
@@ -113,7 +127,7 @@ export const ProductoDetalle = () => {
           <p className={styles.cuotas}>
             6 cuotas sin interés de {formatearPrecio(Math.ceil(producto.precio / 6))}
           </p>
-          <p className={styles.descripcion}>{producto.descripcion}</p>
+          {producto.descripcion && <p className={styles.descripcion}>{producto.descripcion}</p>}
 
           {producto.stock === 0 ? (
             <p className={styles.sinStock}>Sin stock por el momento.</p>
@@ -131,6 +145,7 @@ export const ProductoDetalle = () => {
                     puedeRestar={cantidad > 1}
                   />
                   <button type="button" className="boton" onClick={handleAddToCart}>
+                    <FaCartPlus aria-hidden="true" />
                     Agregar al carrito
                   </button>
                 </div>
@@ -140,21 +155,14 @@ export const ProductoDetalle = () => {
             </>
           )}
 
-          {/* Mensaje de confirmación después de agregar */}
+          {/* Cuántas unidades ya están en el carrito (aria-live lo anuncia al cambiar) */}
           <div aria-live="polite">
-            {agregadas > 0 && (
-              <p className={styles.confirmacion}>
-                Agregaste {agregadas} {agregadas === 1 ? "unidad" : "unidades"} al carrito.{" "}
-                <Link to="/carrito">Ir al carrito</Link>
+            {isInCart(producto.id) && (
+              <p className={styles.enCarrito}>
+                Ya tenés {enCarrito} en el carrito. <Link to="/carrito">Ver carrito</Link>
               </p>
             )}
           </div>
-
-          {isInCart(producto.id) && agregadas === 0 && (
-            <p className={styles.enCarrito}>
-              Ya tenés {enCarrito} en el carrito. <Link to="/carrito">Ver carrito</Link>
-            </p>
-          )}
         </div>
       </div>
     </section>
