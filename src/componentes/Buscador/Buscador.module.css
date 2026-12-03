@@ -1,0 +1,23 @@
+.buscador {
+  position: relative;
+  flex: 1 1 18rem;
+  max-width: 24rem;
+}
+
+/* La lupa va adentro del input, a la izquierda */
+.icono {
+  position: absolute;
+  top: 50%;
+  left: 1.1rem;
+  width: 16px;
+  height: 16px;
+  color: var(--tinta-suave);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input {
+  padding-left: 2.75rem;
+  border-color: var(--tinta);
+  border-radius: 999px;
+}

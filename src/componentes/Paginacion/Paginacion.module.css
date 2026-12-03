@@ -1,0 +1,39 @@
+.paginacion {
+  margin-top: 3rem;
+}
+
+/* Variables del Pagination de Bootstrap con la paleta de Pila */
+.lista {
+  --bs-pagination-color: var(--tinta);
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-color: var(--tinta);
+  --bs-pagination-hover-color: var(--tinta);
+  --bs-pagination-hover-bg: var(--blanco);
+  --bs-pagination-hover-border-color: var(--tinta);
+  --bs-pagination-focus-color: var(--tinta);
+  --bs-pagination-focus-bg: var(--blanco);
+  --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(255, 210, 63, 0.6);
+  --bs-pagination-active-color: var(--blanco);
+  --bs-pagination-active-bg: var(--tinta);
+  --bs-pagination-active-border-color: var(--tinta);
+  --bs-pagination-disabled-color: var(--linea);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: var(--linea);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+/* Botones redondos y separados, como los filtros de categoría */
+.lista :global(.page-item) :global(.page-link) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  margin-left: 0;
+  border-width: 2px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
