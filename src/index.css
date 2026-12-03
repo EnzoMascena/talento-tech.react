@@ -31,8 +31,6 @@
   --bs-border-color: var(--linea);
   --bs-border-radius: var(--radio-chico);
   --bs-border-radius-lg: var(--radio);
-  --bs-form-valid-color: var(--ok);
-  --bs-form-valid-border-color: var(--ok);
   --bs-form-invalid-color: var(--alerta);
   --bs-form-invalid-border-color: var(--alerta);
 
@@ -138,14 +136,12 @@ a {
   font-weight: 600;
 }
 
-.form-control,
-.form-select {
+.form-control {
   min-height: 48px;
   border: 2px solid var(--linea);
 }
 
 .form-control:focus,
-.form-select:focus,
 .form-check-input:focus {
   border-color: var(--tinta);
   box-shadow: 0 0 0 0.25rem rgba(255, 210, 63, 0.6);

@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import { FaTimes } from "react-icons/fa";
 import { Header } from "../Header/Header";
 import { Footer } from "../Footer/Footer";
 import { ScrollAlInicio } from "../ScrollAlInicio/ScrollAlInicio";
+import { Cargando } from "../Cargando/Cargando";
 import styles from "./Layout.module.css";
 
 // Botón para cerrar cada aviso: el de react-toastify dice "close" en inglés
@@ -25,8 +27,18 @@ export const Layout = () => {
       <Header />
 
       <main className={styles.main}>
-        {/* Acá se renderiza el componente de la ruta activa */}
-        <Outlet />
+        {/* Acá se renderiza el componente de la ruta activa.
+            Suspense muestra el spinner mientras se descarga una página con carga diferida
+            (Login, Registro, Perfil y Gestión): el header y el footer quedan en su lugar. */}
+        <Suspense
+          fallback={
+            <div className="contenedor">
+              <Cargando mensaje="Cargando página..." />
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
 
       <Footer />
