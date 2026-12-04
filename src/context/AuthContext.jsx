@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 // Igual que CartContext: el contexto, el custom hook y el Provider en un solo archivo.
 import { createContext, useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -28,7 +28,10 @@ export const AuthProvider = ({ children }) => {
   const [usuario, setUsuario] = useState(null);
   // true hasta que Firebase nos dice si había una sesión guardada (al cargar o recargar la página)
   const [cargandoAuth, setCargandoAuth] = useState(true);
+  // true desde que la persona toca "Salir" hasta que Firebase cierra la sesión
+  const [saliendo, setSaliendo] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     // onAuthStateChanged avisa cada vez que alguien inicia o cierra sesión.
@@ -47,17 +50,22 @@ export const AuthProvider = ({ children }) => {
 
   const iniciarSesion = (email, password) => signInWithEmailAndPassword(auth, email, password);
 
-  const cerrarSesion = async () => {
-    // Primero volvemos al inicio: si cerráramos sesión estando en /perfil o /gestion,
-    // RutaProtegida llegaría a mandarnos a /login antes de que naveguemos
+  // Cerrar sesión tiene dos pasos: primero volvemos al inicio y, recién cuando el inicio
+  // ya está en pantalla, cerramos la sesión en Firebase (el useEffect de abajo).
+  // Si cerráramos la sesión antes, /perfil o /gestion (RutaProtegida) llegarían a ver
+  // "sin usuario" y nos mandarían a /login en vez de al inicio.
+  const cerrarSesion = () => {
+    setSaliendo(true);
     navigate("/");
-    try {
-      await signOut(auth);
-      toast.info("Cerraste sesión. ¡Hasta pronto!");
-    } catch {
-      toast.error("No pudimos cerrar la sesión. Volvé a intentar.");
-    }
   };
+
+  useEffect(() => {
+    if (!saliendo || location.pathname !== "/") return;
+    signOut(auth)
+      .then(() => toast.info("Cerraste sesión. ¡Hasta pronto!"))
+      .catch(() => toast.error("No pudimos cerrar la sesión. Volvé a intentar."))
+      .finally(() => setSaliendo(false));
+  }, [saliendo, location.pathname]);
 
   return (
     <AuthContext.Provider
