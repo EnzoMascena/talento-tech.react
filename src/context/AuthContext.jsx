@@ -21,8 +21,12 @@ export const useAuth = () => {
   return context;
 };
 
-// El mail del administrador sale de las variables de entorno (en minúsculas para comparar)
-const EMAIL_ADMIN = import.meta.env.VITE_ADMIN_EMAIL?.trim().toLowerCase();
+// Los mails de los administradores salen de las variables de entorno.
+// Puede haber más de uno, separados por coma; los pasamos a minúsculas para comparar.
+const EMAILS_ADMIN = (import.meta.env.VITE_ADMIN_EMAIL ?? "")
+  .split(",")
+  .map((email) => email.trim().toLowerCase())
+  .filter(Boolean);
 
 export const AuthProvider = ({ children }) => {
   const [usuario, setUsuario] = useState(null);
@@ -43,7 +47,7 @@ export const AuthProvider = ({ children }) => {
     return dejarDeEscuchar;
   }, []);
 
-  const esAdmin = Boolean(EMAIL_ADMIN) && usuario?.email?.toLowerCase() === EMAIL_ADMIN;
+  const esAdmin = Boolean(usuario?.email) && EMAILS_ADMIN.includes(usuario.email.toLowerCase());
 
   // Las dos devuelven una promesa: el formulario la espera para mostrar el error si falla
   const registrar = (email, password) => createUserWithEmailAndPassword(auth, email, password);

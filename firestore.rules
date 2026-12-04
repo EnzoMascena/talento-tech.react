@@ -2,7 +2,8 @@ rules_version = '2';
 
 // Reglas de seguridad de Firestore para Pila.
 // 1. Reemplazá admin@ejemplo.com por el mail del administrador, en minúsculas
-//    (el mismo que pusiste en VITE_ADMIN_EMAIL).
+//    (los mismos que pusiste en VITE_ADMIN_EMAIL). Si hay más de uno, separalos
+//    con coma dentro de la lista: ["uno@ejemplo.com", "otro@ejemplo.com"].
 // 2. Pegá este archivo en la consola de Firebase: Firestore Database > Reglas > Publicar.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -10,9 +11,9 @@ service cloud.firestore {
       // Cualquier persona puede ver el catálogo, aunque no haya iniciado sesión
       allow read: if true;
 
-      // Solo el administrador logueado puede crear, editar o eliminar productos
+      // Solo un administrador logueado puede crear, editar o eliminar productos
       allow write: if request.auth != null
-                   && request.auth.token.email == "admin@ejemplo.com";
+                   && request.auth.token.email in ["admin@ejemplo.com"];
     }
   }
 }

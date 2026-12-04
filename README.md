@@ -79,7 +79,7 @@ Las claves no están escritas en el código: Vite las lee del archivo `.env`, qu
 | `VITE_FIREBASE_STORAGE_BUCKET` | Configuración de la app web de Firebase |
 | `VITE_FIREBASE_MESSAGING_SENDER_ID` | Configuración de la app web de Firebase |
 | `VITE_FIREBASE_APP_ID` | Configuración de la app web de Firebase |
-| `VITE_ADMIN_EMAIL` | Mail de la cuenta administradora (la única que entra a `/gestion`) |
+| `VITE_ADMIN_EMAIL` | Mail de la cuenta administradora (la única que entra a `/gestion`). Si hay varias, separadas por coma |
 | `VITE_IMGBB_API_KEY` | Opcional. Clave de [ImgBB](https://api.imgbb.com/) para subir imágenes desde el panel |
 
 Las variables que empiezan con `VITE_` terminan dentro del código que descarga el navegador. Con la configuración de Firebase no hay problema, porque no es secreta: lo que protege los datos son las reglas de Firestore.
@@ -92,7 +92,7 @@ Sin las variables de Firebase la app no arranca (la pantalla queda en blanco y l
 2. En la página del proyecto, agregar una **app web** (ícono `</>`). Firebase muestra un objeto `firebaseConfig`: copiar cada valor a su variable del `.env`.
 3. **Authentication** > Comenzar > Método de acceso > habilitar **Correo electrónico/contraseña**.
 4. **Firestore Database** > Crear base de datos > elegir una ubicación (por ejemplo `southamerica-east1`) > modo **producción**.
-5. En Firestore > **Reglas**, pegar el contenido de [`firestore.rules`](firestore.rules), reemplazar `admin@ejemplo.com` por el mail del administrador (en minúsculas, el mismo de `VITE_ADMIN_EMAIL`) y **Publicar**. Así cualquiera puede ver el catálogo, pero solo el administrador puede modificarlo.
+5. En Firestore > **Reglas**, pegar el contenido de [`firestore.rules`](firestore.rules), reemplazar `admin@ejemplo.com` por el mail del administrador (en minúsculas, el mismo de `VITE_ADMIN_EMAIL`; si hay varios, separados por coma dentro de la lista) y **Publicar**. Así cualquiera puede ver el catálogo, pero solo el administrador puede modificarlo.
 6. Correr la app (`npm run dev`), entrar a `/registro` y crear la cuenta con el mail del administrador. Conviene hacerlo enseguida: Firebase no deja crear dos cuentas con el mismo mail.
 7. Con esa cuenta, ir a **Gestión** y tocar **Cargar catálogo inicial**: se suben los 12 productos de `public/data/productos.json`. Ese archivo solo se usa para esta carga; después todo se lee de Firestore.
 
