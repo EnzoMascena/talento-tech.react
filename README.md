@@ -4,7 +4,7 @@ Proyecto final del curso **React JS de Talento Tech**.
 
 Pila es una tienda online ficticia de tecnología. Tiene catálogo con búsqueda, filtros y paginación, detalle de producto, carrito de compras, cuentas de usuario y un panel para que el administrador cargue, edite y elimine productos. Los productos y los usuarios están en **Firebase** (Firestore y Authentication).
 
-**Deploy:** _pendiente, pegar acá la URL de Vercel o Netlify_
+**Deploy:** https://talento-tech-react-seven.vercel.app
 
 ## Funcionalidades
 
