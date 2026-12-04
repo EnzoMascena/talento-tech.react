@@ -145,6 +145,8 @@ export const ItemListContainer = ({ mensaje, soloDestacados = false, children })
 
           {productosFiltrados.length > 0 ? (
             <>
+              {/* Título solo para lectores de pantalla: mantiene el orden h1 > h2 > h3 (nombre de cada producto) */}
+              <h2 className="visually-hidden">Listado de productos</h2>
               <ItemList productos={productosAMostrar} />
               <Paginacion
                 paginaActual={paginaActual}

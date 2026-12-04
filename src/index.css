@@ -1,5 +1,5 @@
-/* Estilos globales: fuentes, variables de color, reset y estilos base del documento */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&display=swap");
+/* Estilos globales: variables de color, reset y estilos base del documento.
+   Las fuentes de Google se cargan desde index.html, así el navegador las pide antes. */
 
 :root {
   /* Paleta */

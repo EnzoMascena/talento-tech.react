@@ -12,10 +12,11 @@ export const ItemList = ({ productos }) => {
 
   return (
     <Row as="ul" className={styles.grilla}>
-      {productos.map((prod) => (
+      {productos.map((prod, indice) => (
         <Col as="li" key={prod.id} xs={6} md={4} lg={3} className={styles.celda}>
-          {/* Con el spread pasamos todas las propiedades del producto como props */}
-          <Item {...prod} />
+          {/* Con el spread pasamos todas las propiedades del producto como props.
+              prioridad: la primera fila (4 productos) se ve apenas carga la página */}
+          <Item {...prod} prioridad={indice < 4} />
         </Col>
       ))}
     </Row>

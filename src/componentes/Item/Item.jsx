@@ -4,11 +4,18 @@ import styles from "./Item.module.css";
 
 // El "exhibidor": componente presentacional y reutilizable.
 // No sabe de dónde vienen los datos, solo muestra lo que recibe por props.
-export const Item = ({ id, nombre, categoria, precio, stock, imagen }) => {
+// prioridad: las imágenes que se ven al cargar se piden enseguida; el resto, recién al scrollear (lazy)
+export const Item = ({ id, nombre, categoria, precio, stock, imagen, prioridad = false }) => {
   return (
     <article className={styles.item}>
       <Link to={`/producto/${id}`} className={styles.imagen} tabIndex={-1}>
-        <img src={imagen} alt={nombre} width="400" height="400" loading="lazy" />
+        <img
+          src={imagen}
+          alt={nombre}
+          width="400"
+          height="400"
+          loading={prioridad ? "eager" : "lazy"}
+        />
       </Link>
 
       <div className={styles.info}>

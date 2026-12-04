@@ -58,7 +58,13 @@
     padding-left: 0.65rem;
   }
 
+  /* En celular "Carrito" no se ve, pero los lectores de pantalla lo siguen leyendo */
   .texto {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

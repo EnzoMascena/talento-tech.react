@@ -1,7 +1,12 @@
+/* min-height reserva el lugar del contenido que está por llegar: así el footer no se ve
+   mientras carga y no "salta" hacia abajo cuando aparecen los datos */
 .cargando {
   display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
   gap: 0.85rem;
+  min-height: 80vh;
   padding-block: 3rem;
   color: var(--tinta-suave);
   font-weight: 500;

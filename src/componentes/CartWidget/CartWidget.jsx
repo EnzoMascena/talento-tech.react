@@ -10,12 +10,8 @@ export const CartWidget = ({ onClick }) => {
   const totalItems = getCartQuantity();
 
   return (
-    <Link
-      to="/carrito"
-      onClick={onClick}
-      className={styles.widget}
-      aria-label={`Carrito: ${totalItems} ${totalItems === 1 ? "producto" : "productos"}`}
-    >
+    // El nombre accesible sale del propio texto ("Carrito 3 productos"): así coincide con lo que se ve
+    <Link to="/carrito" onClick={onClick} className={styles.widget}>
       <FaShoppingCart className={styles.icono} aria-hidden="true" />
       <span className={styles.texto}>Carrito</span>
       {/* La key cambia con el número, así React vuelve a montar el span y se repite la animación */}
@@ -25,6 +21,7 @@ export const CartWidget = ({ onClick }) => {
       >
         {totalItems}
       </span>
+      <span className="visually-hidden"> {totalItems === 1 ? "producto" : "productos"}</span>
     </Link>
   );
 };
